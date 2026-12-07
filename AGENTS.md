@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All restaurant data (name, phone, hours, fees, menu, photos) lives in src/config/restaurante.ts; components read from it. Why: owner edits one file.
+- No backend: cart is client state and orders go out via wa.me links. Why: user asked for no login/database.
+- Open/closed status is computed client-side in src/lib/horario.ts using America/Sao_Paulo; tests in src/test/regras.test.ts. Why: avoid SSR hydration mismatch.
